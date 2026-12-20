@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "id": "example-lab",
+  "name": "Example Lab",
+  "contact": "Replace with a reply route you are willing to share",
+  "listing": "off",
+  "expires": "2027-01-19",
+  "asks": [
+    {"tag": "proof-review", "text": "Can someone check the boundary case of a finite voting theorem?"}
+  ],
+  "offers": [
+    {"tag": "finite-search", "text": "We can search small binary tables for a counterexample and return a witness."}
+  ]
+}

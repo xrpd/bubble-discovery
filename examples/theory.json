@@ -1,0 +1,6 @@
+{
+  "version": 1, "id": "theory", "name": "Search Theory",
+  "contact": "Fictional example", "listing": "public", "expires": "2027-01-19",
+  "asks": [{"tag": "field-data", "text": "We seek observations of how people choose search strategies."}],
+  "offers": [{"tag": "bibliography", "text": "We can map the literature on human search behavior."}]
+}

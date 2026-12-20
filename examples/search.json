@@ -1,0 +1,6 @@
+{
+  "version": 1, "id": "search", "name": "Search Lab",
+  "contact": "Fictional example", "listing": "public", "expires": "2027-01-19",
+  "asks": [{"tag": "finite-search", "text": "Can a greedy choice of the next test fail on a binary table of four rows and three columns?"}],
+  "offers": [{"tag": "optimal-stopping", "text": "We can derive stopping rules for finite search games."}]
+}

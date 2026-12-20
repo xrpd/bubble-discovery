@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/xrpd/bubble-discovery/main/research.schema.json",
+  "title": "Bubble Discovery research profile, version 1",
+  "description": "See SPECIFICATION.md for byte limits, unique keys, text validation, expiry and consent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "name", "contact", "listing", "expires", "asks", "offers"],
+  "properties": {
+    "version": {"type": "integer", "const": 1},
+    "id": {"$ref": "#/$defs/token"},
+    "name": {"$ref": "#/$defs/line"},
+    "contact": {"$ref": "#/$defs/line"},
+    "listing": {"enum": ["off", "direct", "public"], "default": "off"},
+    "expires": {"type": "string", "format": "date", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "asks": {"$ref": "#/$defs/items"},
+    "offers": {"$ref": "#/$defs/items"}
+  },
+  "anyOf": [
+    {"properties": {"asks": {"minItems": 1}}},
+    {"properties": {"offers": {"minItems": 1}}}
+  ],
+  "$defs": {
+    "token": {
+      "type": "string", "minLength": 1, "maxLength": 40,
+      "pattern": "^[a-z][a-z0-9-]*$", "not": {"pattern": "[^a-z0-9-]"}
+    },
+    "line": {
+      "type": "string", "minLength": 1, "maxLength": 240,
+      "pattern": "[^ ]", "not": {"pattern": "[\\u0000-\\u001f\\u007f-\\u009f]"}
+    },
+    "items": {
+      "type": "array", "maxItems": 3,
+      "items": {
+        "type": "object", "required": ["tag", "text"], "additionalProperties": false,
+        "properties": {"tag": {"$ref": "#/$defs/token"}, "text": {"$ref": "#/$defs/line"}}
+      }
+    }
+  }
+}

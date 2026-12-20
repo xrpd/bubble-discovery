@@ -1,0 +1,6 @@
+{
+  "version": 1, "id": "voting", "name": "Voting Lab",
+  "contact": "Fictional example", "listing": "public", "expires": "2027-01-19",
+  "asks": [],
+  "offers": [{"tag": "finite-search", "text": "We can enumerate small binary voter tables up to row and column permutations and return a witness."}]
+}
