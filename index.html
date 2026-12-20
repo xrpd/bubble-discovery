@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try five fictional research introductions. See when a simple method tag finds a collaborator and when it misleads.">
+<title>Bubble Discovery | Try a research introduction</title>
+<style>
+:root{--ink:#122f32;--muted:#425e60;--green:#006353;--paper:#f7f6ee;--line:#cbd5cd;--rust:#91411b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+header,main,footer{width:min(1040px,92%);margin:auto}
+header,footer,.head,.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:20px 0;font-size:.9rem}
+header{border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:740;font-size:1.07rem}
+a{color:var(--green);text-underline-offset:4px}
+a:hover{color:var(--rust)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.25rem,5.4vw,4.3rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin:32px 0 12px}
+.intro{max-width:760px;color:var(--muted)}
+.controls{margin:26px 0 18px;display:flex;gap:7px;flex-wrap:wrap}
+button{font:600 .9rem/1.25 system-ui,sans-serif;color:var(--green);border:1px solid #a3b9b1;border-radius:6px;padding:11px 14px;cursor:pointer;background:transparent}
+button:hover{background:#e4ede5}
+button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+:focus-visible{outline:3px solid #be641c;outline-offset:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{padding:clamp(18px,3vw,29px);background:#fff;border-radius:13px;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.label{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750;color:var(--green)}
+article+article .label{color:var(--rust)}
+h2{font:normal 1.95rem/1.1 Georgia,serif}
+code{font-size:.92rem;color:var(--green);background:#e1f0e8;padding:4px 9px;border-radius:5px}
+.foot{padding-top:12px;margin-top:auto;border-top:1px solid #e5e9e5;color:var(--muted);font-size:.86rem}
+aside{background:var(--ink);color:#fff;padding:22px 26px;border-radius:13px;margin:16px 0 22px}
+aside .label{color:#a6e4c9}
+aside h2{margin:5px 0 10px}
+aside p{max-width:82ch;color:#edf5f0}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:0 6px 22px;font-size:.94rem;color:var(--muted)}
+.note strong{color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:650px){body{font-size:16px}.pair,.note{grid-template-columns:1fr;gap:12px}header{padding:14px 0}h1{margin-top:23px}button{flex:auto;padding:11px 8px}aside{padding:20px}.controls{margin:19px 0 14px}.brand{font-size:1rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="42" height="30" viewBox="0 0 42 30" aria-hidden="true"><circle cx="14" cy="15" r="12" fill="none" stroke="#006353" stroke-width="3"/><circle cx="28" cy="15" r="12" fill="none" stroke="#bc602c" stroke-width="3"/><circle cx="21" cy="15" r="3" fill="#122f32"/></svg>Bubble Discovery</div>
+<a href="https://github.com/xrpd/bubble-discovery">View on GitHub</a>
+</header>
+<main>
+<h1>Who could help with this question?</h1>
+<p class="intro">A researcher studying search algorithms needs a small counterexample. A voting theorist might have the right tool. Try five ways their introduction could play out.</p>
+<noscript>The first example is visible below. Enable JavaScript to change scenarios.</noscript>
+<div class="controls" role="group" aria-label="Choose a fictional scenario">
+<button aria-pressed="true">1. Shared method</button>
+<button aria-pressed="false">2. Shared topic</button>
+<button aria-pressed="false">3. Different words</button>
+<button aria-pressed="false">4. Wrong specialty</button>
+<button aria-pressed="false">5. Withdrawn offer</button>
+</div>
+<div class="pair">
+<article>
+<div class="head"><span class="label">Request</span><span>Algorithms</span></div>
+<h2>Search Lab</h2>
+<p>Can a greedy choice of the next test fail on a binary table of four rows and three columns?</p>
+<div class="foot">Method tag <code id="need">finite-search</code></div>
+</article>
+<article>
+<div class="head"><span class="label">Offer</span><span id="field">Voting theory</span></div>
+<h2 id="name">Voting Lab</h2>
+<p id="offer">We can enumerate small binary voter tables up to row and column permutations and return a witness.</p>
+<div class="foot"><span id="key">Method tag</span><code id="tag">finite-search</code></div>
+</article>
+</div>
+<aside aria-live="polite" aria-atomic="true">
+<div class="label">Exact tag comparison</div>
+<h2 id="outcome">Possible introduction</h2>
+<p id="why">The method fits across fields. Before starting, ask which greedy rule, loss and tie-breaking convention Search Lab uses. Would permuting the columns change the result?</p>
+</aside>
+<div class="note">
+<p><strong>How it works.</strong> Compare a request with an offer from another active profile. A shared tag suggests a conversation. Both researchers decide whether to pursue it.</p>
+<p><strong>Try to break it.</strong> Can you describe a useful pairing the rule misses? <a href="https://github.com/xrpd/bubble-discovery/blob/main/EVALUATION.md">Review the experiment</a> using only fictional examples.</p>
+</div>
+</main>
+<footer><span>Independent Bubble Connector experiment · v0.1</span><span>Fictional data · Runs locally · <a href="https://github.com/xrpd/bubble-discovery/blob/main/LICENSE">Apache 2.0</a></span></footer>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const buttons = Array.from(document.querySelectorAll("button"));
+const base = {name:el("name").textContent, field:el("field").textContent,
+  offer:el("offer").textContent, tag:el("tag").textContent, why:el("why").textContent};
+const cases = [
+  base,
+  {name:"Search Theory", field:"Algorithms", tag:"bibliography",
+   offer:"We can map the literature on human search behavior.",
+   why:"Both teams study search. The offer is a bibliography, and the request needs an enumeration. A shared subject would be a weak reason to interrupt either researcher."},
+  {...base, tag:"enumeration",
+   why:"A missed connection. Voting Lab still offers exactly the same computation. The tags differ. Would a shared vocabulary help enough to justify maintaining it?"},
+  {...base, name:"Tree Lab", field:"Combinatorics", offer:"I can only enumerate unlabelled trees.",
+   why:"A false positive. The tags agree, but a tool for trees may be useless for binary tables. Ask which objects the tool can enumerate before suggesting an introduction."},
+  {name:"No active offer", field:"", tag:"off", offer:"The publisher opted out.",
+   why:"Listing eligibility comes first. A withdrawn profile contributes no offer, even if the original method tag was a perfect match."}
+];
+function select(index) {
+  const chosen = cases[index];
+  buttons.forEach((button,i)=>button.setAttribute("aria-pressed",String(index===i)));
+  for (const id of ["name","field","tag","offer","why"]) el(id).textContent = chosen[id];
+  el("key").textContent = index===4 ? "Listing" : "Method tag";
+  el("outcome").textContent = index!==4 && chosen.tag===el("need").textContent ?
+    "Possible introduction" : "No suggestion";
+}
+buttons.forEach((button,i)=>button.addEventListener("click",()=>select(i)));
+</script>
+</body>
+</html>
