@@ -1,0 +1,5 @@
+{
+  "verdict": "suggest",
+  "reason": "Enumerating small binary tables could produce a counterexample to the greedy rule.",
+  "limitation": "Would reordering the columns change the way the algorithm breaks ties?"
+}

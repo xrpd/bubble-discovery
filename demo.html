@@ -2,113 +2,372 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Try five fictional research introductions. See when a simple method tag finds a collaborator and when it misleads.">
-<title>Bubble Discovery | Try a research introduction</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore a fictional directory of research groups. See where a question in one field meets a useful method in another.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Bubble Discovery · Research directory</title>
 <style>
-:root{--ink:#122f32;--muted:#425e60;--green:#006353;--paper:#f7f6ee;--line:#cbd5cd;--rust:#91411b}
+:root{--ink:#152e3b;--secondary:#48616b;--blue:#125954;--line:#cddbd8;--pale:#e4f1eb;--paper:#f9faf6;--gold:#8e4221;--serif:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
-header,main,footer{width:min(1040px,92%);margin:auto}
-header,footer,.head,.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header,footer{padding:20px 0;font-size:.9rem}
-header{border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:740;font-size:1.07rem}
-a{color:var(--green);text-underline-offset:4px}
-a:hover{color:var(--rust)}
-h1,h2,p{margin:0}
-h1{font:normal clamp(2.25rem,5.4vw,4.3rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin:32px 0 12px}
-.intro{max-width:760px;color:var(--muted)}
-.controls{margin:26px 0 18px;display:flex;gap:7px;flex-wrap:wrap}
-button{font:600 .9rem/1.25 system-ui,sans-serif;color:var(--green);border:1px solid #a3b9b1;border-radius:6px;padding:11px 14px;cursor:pointer;background:transparent}
-button:hover{background:#e4ede5}
-button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
-:focus-visible{outline:3px solid #be641c;outline-offset:4px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-article{padding:clamp(18px,3vw,29px);background:#fff;border-radius:13px;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.label{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750;color:var(--green)}
-article+article .label{color:var(--rust)}
-h2{font:normal 1.95rem/1.1 Georgia,serif}
-code{font-size:.92rem;color:var(--green);background:#e1f0e8;padding:4px 9px;border-radius:5px}
-.foot{padding-top:12px;margin-top:auto;border-top:1px solid #e5e9e5;color:var(--muted);font-size:.86rem}
-aside{background:var(--ink);color:#fff;padding:22px 26px;border-radius:13px;margin:16px 0 22px}
-aside .label{color:#a6e4c9}
-aside h2{margin:5px 0 10px}
-aside p{max-width:82ch;color:#edf5f0}
-.note{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:0 6px 22px;font-size:.94rem;color:var(--muted)}
-.note strong{color:var(--ink)}
-footer{border-top:1px solid var(--line);color:var(--muted)}
-@media(max-width:650px){body{font-size:16px}.pair,.note{grid-template-columns:1fr;gap:12px}header{padding:14px 0}h1{margin-top:23px}button{flex:auto;padding:11px 8px}aside{padding:20px}.controls{margin:19px 0 14px}.brand{font-size:1rem}}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.wrap{width:min(1152px,91%);margin:auto}
+a{color:var(--blue);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px;color:#9b4126}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(36px,4.4vw,60px);letter-spacing:-.04em}h2{font-size:34px}h3{font-size:25px}
+header{border-bottom:1px solid var(--line);background:#fff}
+.bar,.brand,nav,.row,.group,.controls,.cap,.options,footer .wrap{display:flex;align-items:center;gap:16px}
+.bar,.row,.cap,footer .wrap{justify-content:space-between}
+.brand,nav a,.repo,.btn{text-decoration:none}
+.brand{color:var(--ink);font-weight:720;letter-spacing:-.04em;font-size:21px;gap:8px}
+nav{gap:32px}nav a,.repo{font-size:15px;font-weight:600;color:var(--secondary)}
+nav a{padding:22px 0 19px;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--blue);border-color:var(--blue)}
+.repo{border:1px solid var(--line);padding:7px 14px;border-radius:24px}
+.hero{position:relative;display:flex;align-items:center;padding:42px 0 40px;gap:16px}
+.hero>div{flex:1}.hero p,.intro{color:var(--secondary);font-size:18px;max-width:60ch;margin:14px 0 18px}
+.art{width:32%;max-width:360px;height:auto}
+.kicker,.key{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.kicker{display:block;margin:0 0 10px}
+.btn,button,select,input,textarea{font:inherit;color:inherit;border:1px solid #b7cac6;background:white;border-radius:9px;padding:10px 15px;max-width:100%}
+button,select,.btn{cursor:pointer}
+button,.btn{font-weight:600;font-size:15px;color:var(--blue);line-height:1.4;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:hover,.btn:hover,.repo:hover{background:var(--pale)}
+.primary,button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.primary:hover,button[aria-pressed=true]:hover{color:white;background:#103e3c}
+:focus-visible{outline:3px solid #b45527;outline-offset:4px}
+:focus:not(:focus-visible){outline:none}
+.controls,.options{flex-wrap:wrap;gap:10px}
+.controls{gap:20px}.controls a:not(.btn){font-weight:600;font-size:15px}
+hr{margin:0;border:0;border-bottom:1px solid var(--line)}
+.directory{padding:28px 0 16px}
+.filters{display:flex;gap:10px;align-items:center}
+.find{display:flex;position:relative;align-items:center;color:var(--secondary)}
+.find svg{position:absolute;left:14px}
+input[type=search]{width:320px;padding-left:44px}
+input::placeholder{opacity:1;color:#556976}
+#count{color:var(--secondary);font-size:14px;margin:7px 0 16px}
+.grid,.pair,.methods{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card,.sheet{padding:23px;background:white;border:1px solid var(--line);border-radius:16px}
+.card{display:flex;flex-direction:column;gap:16px;box-shadow:0 3px 8px #072d3708}
+.grid .card{box-shadow:0 3px 7px #153a4305}
+.group{gap:13px}.group>svg{flex-shrink:0}
+.group small{font-size:14px;color:var(--secondary)}
+.card .topic{border-top:1px solid #e2e9e7;padding-top:14px}
+.key{display:block;font-size:11px;letter-spacing:.11em;margin-bottom:5px}
+.ask{color:var(--gold)}
+.card p{line-height:1.5}
+.bottom{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.tag{border-radius:6px;padding:4px 9px;background:#eef4f0;font:13px/1.4 ui-monospace,monospace;color:#25524c;overflow-wrap:anywhere}
+.bottom a{font-weight:600;font-size:14px}
+.small{font-size:14px;color:var(--secondary)}
+#empty,.tip{padding:18px 22px;background:var(--pale);border-radius:12px}
+#empty button{margin-left:12px}
+.page{padding:40px 0 0}
+.page h1{font-size:clamp(36px,4vw,52px)}
+.exampleNav{margin:25px 0 18px}
+.exampleNav a{border-radius:24px;text-decoration:none;color:var(--blue);font-size:14px;font-weight:600;border:1px solid #b6c9c3;padding:8px 13px;background:white}
+.exampleNav a:hover{background:var(--pale)}
+.exampleNav a[aria-current]{background:var(--ink);color:white;border-color:var(--ink)}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair .card{gap:14px}.pair .topic{font-size:18px}
+.stack{display:grid;gap:18px}
+.sheet h2{font-size:28px;margin-bottom:10px}
+.sheet .options{margin-top:14px}
+#introCase{border-left:4px solid #1c7770}
+.methods .sheet{border-top:4px solid #7c9299}
+.methods .sheet:nth-child(2){border-top-color:#c46a47}
+.methods .sheet:nth-child(3){border-top-color:#218174}
+.methods .key{margin-bottom:12px}
+.methods h3{margin-bottom:10px;font-size:23px}
+.methods p,.sheet p+p{margin-top:9px}
+#decision{background:#143642;color:white;border:none}
+#decision .options button[aria-pressed=true]{color:var(--ink);background:#bfe9cf}
+#decision p{color:#e4f3ee}
+#decision .key{color:#bee6d1}
+.reading{max-width:780px;margin:auto}
+.reading p,.reading li{font-size:18px;line-height:1.65;margin-bottom:14px}
+.reading h2{margin:32px 0 12px;font-size:29px}
+.reading .tip{margin-top:26px}
+.reading .controls{margin-top:24px}
+label{font-weight:600;display:block}
+label small{font-weight:400;display:block;color:var(--secondary)}
+textarea{width:100%;resize:vertical}input:not([type=search]),textarea{font-weight:400;display:block;margin:7px 0 0;width:100%}
+pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 30px;color:var(--secondary);font-size:14px}
+footer .wrap,footer .group{flex-wrap:wrap}
+@media(max-width:1030px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory .row{display:block}.filters{margin-top:14px}.methods{gap:10px}.sheet{padding:18px}.hero .art{width:29%}}
+@media(max-width:850px){.bar{flex-wrap:wrap;gap:8px;padding-top:14px}.repo{font-size:13px;padding:6px 10px}nav{order:3;width:100%;gap:22px;overflow:auto}nav a{white-space:nowrap;padding:9px 0 10px;font-size:14px}.art{display:none}.hero,.page{padding:26px 0}.page{padding-bottom:0}.hero p,.intro,.reading p,.reading li{font-size:17px}.methods,.pair{grid-template-columns:1fr}.filters{flex-wrap:wrap}.card{padding:18px}.hero h1{max-width:18ch}.directory{padding-top:21px}h2{font-size:30px}.controls{gap:12px 18px}.group h3{font-size:22px}.exampleNav{gap:7px}.exampleNav a{padding:7px 10px}.find,input[type=search]{width:100%}.cap{align-items:start;flex-wrap:wrap}.brand{font-size:19px}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.filters select{flex:1;min-width:0;font-size:15px;padding:11px 6px}nav{justify-content:space-between;gap:8px}.wrap{width:91%}.pair .topic{font-size:16px}.sheet h2{font-size:25px}.btn,button{font-size:14px}.bar .brand svg{width:36px}footer .wrap{gap:8px}}
+@media(max-width:370px){.filters select{flex:auto;width:100%}nav a{font-size:13px}.repo{padding:5px}.brand{font-size:17px}}
 </style>
 </head>
 <body>
-<header>
-<div class="brand"><svg width="42" height="30" viewBox="0 0 42 30" aria-hidden="true"><circle cx="14" cy="15" r="12" fill="none" stroke="#006353" stroke-width="3"/><circle cx="28" cy="15" r="12" fill="none" stroke="#bc602c" stroke-width="3"/><circle cx="21" cy="15" r="3" fill="#122f32"/></svg>Bubble Discovery</div>
-<a href="https://github.com/xrpd/bubble-discovery">View on GitHub</a>
-</header>
-<main>
-<h1>Who could help with this question?</h1>
-<p class="intro">A researcher studying search algorithms needs a small counterexample. A voting theorist might have the right tool. Try five ways their introduction could play out.</p>
-<noscript>The first example is visible below. Enable JavaScript to change scenarios.</noscript>
-<div class="controls" role="group" aria-label="Choose a fictional scenario">
-<button aria-pressed="true">1. Shared method</button>
-<button aria-pressed="false">2. Shared topic</button>
-<button aria-pressed="false">3. Different words</button>
-<button aria-pressed="false">4. Wrong specialty</button>
-<button aria-pressed="false">5. Withdrawn offer</button>
+<header><div class="wrap bar">
+<a class="brand" href="#directory"><svg width="44" height="36" viewBox="0 0 50 40" aria-hidden="true"><circle cx="17" cy="20" r="14" fill="#c9e7dd" stroke="#13665c" stroke-width="2.6"/><circle cx="33" cy="20" r="14" fill="#f1ae79" fill-opacity=".55" stroke="#bf5831" stroke-width="2.6"/><circle cx="25" cy="20" r="3.5" fill="#112f3b"/></svg>Bubble Discovery</a>
+<nav aria-label="Main"><a href="#directory">Directory</a><a href="#compare">Try a match</a><a href="#draft">Draft a profile</a><a href="#about">About</a></nav>
+<a class="repo" href="https://github.com/xrpd/bubble-discovery">GitHub ↗</a>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+<section id="directory">
+<div class="hero">
+<div><span class="kicker">Research exchange · Interactive demo</span>
+<h1>Who could help with<br>your research?</h1>
+<p>A question in one field may be routine in another. Here you can browse fictional research groups, see what they need and explore what they can offer each other.</p>
+<div class="controls"><a class="btn primary" href="#compare">Try a match <span aria-hidden="true">→</span></a><a href="#about">How it works</a></div></div>
+<svg class="art" viewBox="0 0 360 240" aria-hidden="true">
+<defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.35" fill="#346763"/></pattern><pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path stroke="#ac4d25" stroke-width="1.6" d="M1 0V7"/></pattern></defs>
+<circle cx="137" cy="118" r="88" fill="#d5ece2" stroke="#28746b" stroke-width="1.5"/>
+<circle cx="230" cy="138" r="77" fill="#f9d9bc" fill-opacity=".76" stroke="#bb5934" stroke-width="1.5"/>
+<circle cx="137" cy="118" r="72" fill="url(#dots)"/><circle cx="230" cy="138" r="61" fill="url(#stripes)"/>
+<g stroke="#244c59" stroke-width="1.5" fill="none"><path d="M32 167L104 84 184 123 260 88 327 63M104 84L147 18M184 123L134 202M184 123L267 181 327 170"/><circle cx="184" cy="123" r="19" fill="#f9faf6"/></g>
+<g fill="#173e48"><circle cx="184" cy="123" r="10"/><circle cx="32" cy="167" r="6"/><circle cx="134" cy="202" r="6"/><circle cx="147" cy="18" r="5"/><circle cx="327" cy="63" r="5"/><circle cx="267" cy="181" r="7"/><circle cx="327" cy="170" r="4"/></g>
+<circle cx="104" cy="84" r="12" fill="#1c7568" stroke="#fff" stroke-width="3"/><circle cx="260" cy="88" r="12" fill="#c55c2f" stroke="#fff" stroke-width="3"/>
+</svg>
 </div>
-<div class="pair">
-<article>
-<div class="head"><span class="label">Request</span><span>Algorithms</span></div>
-<h2>Search Lab</h2>
-<p>Can a greedy choice of the next test fail on a binary table of four rows and three columns?</p>
-<div class="foot">Method tag <code id="need">finite-search</code></div>
-</article>
-<article>
-<div class="head"><span class="label">Offer</span><span id="field">Voting theory</span></div>
-<h2 id="name">Voting Lab</h2>
-<p id="offer">We can enumerate small binary voter tables up to row and column permutations and return a witness.</p>
-<div class="foot"><span id="key">Method tag</span><code id="tag">finite-search</code></div>
-</article>
+<hr>
+<div class="directory">
+<div class="row"><h2>Research directory</h2>
+<div class="filters"><label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" spellcheck="false" aria-label="Search fictional groups, topics and methods" placeholder="Search groups or methods"></label>
+<select id="area" aria-label="Research area"><option value="">All research areas</option></select>
+<select id="kind" aria-label="Type of entry"><option value="">All entries</option><option value="ask">Requests</option><option value="offer">Offers</option></select></div></div>
+<p id="count" role="status"></p>
+<div id="cards" class="grid"></div>
+<div id="empty" hidden>No entries fit these filters. <button id="reset">Clear filters</button></div>
 </div>
-<aside aria-live="polite" aria-atomic="true">
-<div class="label">Exact tag comparison</div>
-<h2 id="outcome">Possible introduction</h2>
-<p id="why">The method fits across fields. Before starting, ask which greedy rule, loss and tie-breaking convention Search Lab uses. Would permuting the columns change the result?</p>
-</aside>
-<div class="note">
-<p><strong>How it works.</strong> Compare a request with an offer from another active profile. A shared tag suggests a conversation. Both researchers decide whether to pursue it.</p>
-<p><strong>Try to break it.</strong> Can you describe a useful pairing the rule misses? <a href="https://github.com/xrpd/bubble-discovery/blob/main/EVALUATION.md">Review the experiment</a> using only fictional examples.</p>
+<noscript><p>The interactive directory uses JavaScript. The <a href="#about">introduction</a> and <a href="https://github.com/xrpd/bubble-discovery/blob/main/PILOT.md">pilot guide</a> are also available as text.</p></noscript>
+</section>
+<section class="page" id="compare" hidden>
+<span class="kicker">Fictional examples · A two-minute tour</span><h1>Would you suggest an introduction?</h1>
+<p class="intro">You can try a few examples and compare your first impression with two ways of finding collaborators.</p>
+<div class="options exampleNav" id="scenarios" role="navigation" aria-label="Example pairs"></div>
+<div class="stack">
+<div class="sheet" id="introCase">
+<span class="key">A · Directory alone</span>
+<h2 id="names" tabindex="-1"></h2>
+<p id="blurb"></p>
+<div id="baseline" class="options"></div><p class="small" id="baselineNote"></p>
 </div>
+<div class="pair" id="pair" tabindex="-1" aria-label="Request and offer" role="region"></div>
+<div id="verdicts" class="methods"></div>
+<div class="sheet" id="decision" hidden><span class="key">Your call</span><h2>Would this conversation be worthwhile?</h2>
+<p>Both researchers would need to agree before an introduction. Your choice stays on this page.</p>
+<div class="options" id="vote"></div><p id="thanks" role="status"></p></div>
+<div class="controls"><a href="#directory">Back to directory</a><a id="next"></a><button id="again">Start this example over</button></div>
+</div>
+</section>
+<section class="page reading" id="draft" hidden>
+<span class="kicker">Private workspace · In this tab only</span><h1>What would you like to exchange?</h1>
+<p class="intro">You can start with a question, a skill you’re happy to share, or both. This page creates a local draft with listing turned off. Nothing is submitted or matched.</p>
+<div class="stack">
+<div class="sheet stack" id="editor" spellcheck="false">
+<label>Group name or pseudonym<input id="alias" autocomplete="off" maxlength="80" placeholder="For example, River Lab"></label>
+<label>Research request <small>A concrete problem and the kind of answer you’d find useful.</small><textarea id="question" maxlength="240" rows="3" placeholder="Could someone check whether our proof covers repeated points?"></textarea></label>
+<label>Request tag <small>A short method name, such as proof-review.</small><input id="qtag" maxlength="40" placeholder="proof-review"></label>
+<label>Research offer <small>You can describe a method you use and the result you could provide.</small><textarea id="help" maxlength="240" rows="3" placeholder="We can enumerate small graphs and return a counterexample."></textarea></label>
+<label>Offer tag<input id="otag" maxlength="40" placeholder="enumeration"></label>
+<div class="options"><button id="create" class="primary">Preview draft</button><button id="erase">Clear draft</button></div>
+<div id="feedback" role="status"></div>
+</div>
+<div class="sheet stack" hidden id="draftOut">
+<h2>Your draft</h2><pre id="json"></pre>
+<p class="small">The file uses a placeholder contact, local ID and a 30-day expiry. You can review these and the audience before sharing. A downloaded file remains on your device.</p>
+<div><a class="btn primary" id="save" download="research.json">Download research.json</a></div>
+</div>
+<div class="small">A draft can contain sensitive ideas. Fictional wording is a good way to try it. The <a href="https://github.com/xrpd/bubble-discovery/blob/main/SPECIFICATION.md">profile guide</a> explains validation and listing choices.</div>
+</div>
+</section>
+<section class="page reading" id="about">
+<span class="kicker">About Bubble Discovery</span>
+<h1>A small directory for questions and offers</h1>
+<p class="intro">Imagine you’ve come up against a problem in your research. Someone in a different field may already know how to solve it. How would you find each other if you use different words for the same method?</p>
+<p>Bubble Discovery is an experiment in making that first connection easier. A research group can share a short request, an offer of help, or both. A reader can see what someone might contribute before deciding whether to get in touch.</p>
+<h2>A quick tour</h2>
+<p>The <a href="#directory">directory</a> contains fictional groups. You can browse by research area or look for a method such as enumeration. Each entry leads to an example of a possible introduction.</p>
+<p>In <a href="#compare/words">Different words</a>, an algorithms group and a voting group use different tags for compatible work. You can decide whether you would introduce them from their directory descriptions alone, then see their actual request and offer. If you prefer, you can skip the first question.</p>
+<p>The tag comparison checks for identical method names. The sentence comparison illustrates how an AI reviewer might judge whether the offered method could produce the requested result. Its examples were written in advance. No model runs in your browser. Both methods can be wrong.</p>
+<p>The <a href="#draft">profile editor</a> lets you try wording a question or offering a skill. A useful statement often names the object you work on, one important constraint and what a helpful answer would look like.</p>
+<h2>What would happen in a real exchange?</h2>
+<p>People choose whether to share a profile, with whom and for how long. A separate opt-in covers model review in the proposed pilot. A curator would confirm that both people want an introduction before putting them in touch. No match grants access to research materials.</p>
+<p class="tip">This is a demonstration. The groups and scenarios are fictional. The page does not send your text, contact anyone, save your choices to a server or subscribe you to a feed. Draft downloads are yours to keep. Links to GitHub and Bubble Connector open external sites.</p>
+<h2>Where this fits</h2>
+<p>This independent proposal complements <a href="https://bubble-connector.com/connectors">Bubble Connector’s feed directory</a>. An optional profile can live alongside a feed or be shared separately. The <a href="https://github.com/xrpd/bubble-discovery/blob/main/PILOT.md">two-week pilot</a> asks whether these introductions lead to something useful, such as a proof correction or an unfamiliar reference.</p>
+<div class="controls"><a class="btn primary" href="#directory">Browse the directory →</a><a href="#compare/words">Try Different words</a></div>
+</section>
 </main>
-<footer><span>Independent Bubble Connector experiment · v0.1</span><span>Fictional data · Runs locally · <a href="https://github.com/xrpd/bubble-discovery/blob/main/LICENSE">Apache 2.0</a></span></footer>
+<footer><div class="wrap"><span>Bubble Discovery 0.2 · Fictional directory · Runs locally</span><div class="group"><a href="#about">About</a><a href="https://github.com/xrpd/bubble-discovery/blob/main/PILOT.md">Pilot protocol</a><a href="https://github.com/xrpd/bubble-discovery/blob/main/LICENSE">Apache 2.0</a></div></div></footer>
 <script>
 "use strict";
 const el = id => document.getElementById(id);
-const buttons = Array.from(document.querySelectorAll("button"));
-const base = {name:el("name").textContent, field:el("field").textContent,
-  offer:el("offer").textContent, tag:el("tag").textContent, why:el("why").textContent};
-const cases = [
-  base,
-  {name:"Search Theory", field:"Algorithms", tag:"bibliography",
-   offer:"We can map the literature on human search behavior.",
-   why:"Both teams study search. The offer is a bibliography, and the request needs an enumeration. A shared subject would be a weak reason to interrupt either researcher."},
-  {...base, tag:"enumeration",
-   why:"A missed connection. Voting Lab still offers exactly the same computation. The tags differ. Would a shared vocabulary help enough to justify maintaining it?"},
-  {...base, name:"Tree Lab", field:"Combinatorics", offer:"I can only enumerate unlabelled trees.",
-   why:"A false positive. The tags agree, but a tool for trees may be useless for binary tables. Ask which objects the tool can enumerate before suggesting an introduction."},
-  {name:"No active offer", field:"", tag:"off", offer:"The publisher opted out.",
-   why:"Listing eligibility comes first. A withdrawn profile contributes no offer, even if the original method tag was a perfect match."}
+const node = (type, text, cls) => {
+  const n = document.createElement(type);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+};
+const ask = "Can a greedy choice of the next test fail on a binary table of four rows and three columns?";
+const voting = "We can enumerate small binary voter tables up to row and column permutations and return a witness.";
+// All entries and sentence judgments are fictional editorial examples.
+const groups = [
+  ["Search Lab","Algorithms","ask","finite-search",ask,"words"],
+  ["Voting Lab","Voting theory","offer","enumeration",voting,"words"],
+  ["Tree Studio","Combinatorics","offer","finite-search","We can enumerate rooted trees with up to ten vertices and report their branching patterns.","specialty"],
+  ["Search Theory","Algorithms","offer","bibliography","We can map the literature on human search behavior.","topic"],
+  ["Archive Group","Research methods","ask","source-tracing","If a study is withdrawn, can we identify which claims in our review still have independent support?","sources"],
+  ["Graph Workshop","Network science","offer","dependency-graphs","We can trace which conclusions still follow in a graph of evidence after one source is removed.","sources"],
+  ["Coastal Lab","Ecology","ask","sampling","Could someone estimate uncertainty in a survey where repeat observations come from the same sites?","survey"],
+  ["Survey Studio","Statistics","offer","sampling","We can estimate uncertainty for independent samples. Our current method cannot handle repeated measures.","survey"],
+  ["Proof Circle","Formal methods","offer","formalization","We can translate a stated mathematical proof into Lean and check the assumptions it uses.","proof"]
 ];
-function select(index) {
-  const chosen = cases[index];
-  buttons.forEach((button,i)=>button.setAttribute("aria-pressed",String(index===i)));
-  for (const id of ["name","field","tag","offer","why"]) el(id).textContent = chosen[id];
-  el("key").textContent = index===4 ? "Listing" : "Method tag";
-  el("outcome").textContent = index!==4 && chosen.tag===el("need").textContent ?
-    "Possible introduction" : "No suggestion";
+const cases = [
+// key, name, requester, provider, example judgment, reason, question or limitation
+ ["words","Different words",0,1,"Worth exploring","Both groups work with small binary tables. An exhaustive search could provide the example Search Lab needs.","Does reordering columns affect how the greedy rule breaks ties?"],
+ ["shared","Shared method",0,1,"Worth exploring","Enumerating the tables could turn a conjecture into a checkable counterexample.","The groups would still need to agree on the greedy rule and how to handle ties."],
+ ["topic","Shared topic",0,3,"Unlikely fit","Both groups study search, but a reading list would not test this algorithm on a small table.","A reference might still help if it contains the actual example."],
+ ["specialty","Wrong specialty",0,2,"Unlikely fit","Tree enumeration does not directly generate the binary tables in the request.","The offer would need to cover a different class of objects."],
+ ["withdrawn","Withdrawn offer",0,1,"Skipped","The provider withdrew the offer. Neither comparison receives the withdrawn text.","The existing directory entry confers no permission to make contact."],
+ ["sources","Shared evidence",4,5,"Worth exploring","A dependency graph can show which claims retain support after a source disappears.","The graph would need to distinguish alternative evidence from evidence required together."],
+ ["survey","Hidden constraint",6,7,"Unlikely fit","The offer explicitly rules out the repeated observations that matter here.","Does the survey group know someone who handles clustered observations?"],
+ ["proof","More context",0,8,"Unclear","The offer covers checking an existing proof. It is unclear whether a formalization could help find a new example.","Is there a proof or a precise conjecture ready to formalize?"]
+];
+const colors = [["#dbede4","#1b6b5a"],["#fae2cf","#a34724"],["#e3e7fa","#405293"],["#f4eacc","#825c1e"]];
+function icon(i) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  const [bg,stroke] = colors[i%4];
+  for(const [k,v] of Object.entries({viewBox:"0 0 48 48",width:48,height:48,"aria-hidden":true}))svg.setAttribute(k,v);
+  const lines=["M11 24h26M24 11v26M15 15l18 18M15 33l18-18","M13 18l11 10 12-15M13 27l11 10 12-15","M24 11v8m-10 9v-9h20v9M9 35v-7h10v7m10 0v-7h10v7","M12 14h24M12 21h16M12 28h24M12 35h18","M10 18l14-7 14 7-14 7zM10 25l14 7 14-7M10 32l14 7 14-7","M11 25l12-13 14 18-18 6 4-24 1 12z","M10 20q7-7 14 0t14 0M10 27q7-7 14 0t14 0M10 34q7-7 14 0t14 0","M13 33V23M21 33V14M29 33V19M37 33V10","M20 13l-11 11 11 11M28 13l11 11-11 11"];
+  for(const [type,attr] of [["circle",{cx:24,cy:24,r:24,fill:bg}],["path",{d:lines[i],fill:"none",stroke,"stroke-width":2.3,"stroke-linejoin":"round","stroke-linecap":"round"}]]){
+    const e=document.createElementNS(svg.namespaceURI,type);
+    for(const [k,v] of Object.entries(attr))e.setAttribute(k,v);
+    svg.append(e);
+  }
+  return svg;
 }
-buttons.forEach((button,i)=>button.addEventListener("click",()=>select(i)));
+function card(i, mode="directory"){
+  const [name,area,kind,tag,text,key] = groups[i];
+  const card=node("article",undefined,"card"),head=node("div",undefined,"group"),title=node("div");
+  title.append(node("h3",name),node("small",area));head.append(icon(i),title);card.append(head);
+  const copy=node("div",undefined,"topic"),bottom=node("div",undefined,"bottom");
+  if(mode==="withdrawn" && kind==="offer"){
+    copy.append(node("span","Offer withdrawn","key ask"),node("p","This fictional offer is no longer available."));
+  }else{
+    copy.append(node("span",kind==="ask"?"Research request":"Offer of help","key "+kind),node("p",text));
+    bottom.append(node("span",mode==="shared"?"finite-search":tag,"tag"));
+  }
+  if(mode==="directory"){
+    const a=node("a","Explore match →");a.href="#compare/"+key;a.setAttribute("aria-label","Explore a match for "+name);bottom.append(a);
+  }
+  card.append(copy,bottom);return card;
+}
+for(const area of [...new Set(groups.map(g=>g[1]))].sort())el("area").add(new Option(area,area));
+function list(){
+  const q=el("search").value.toLowerCase().trim(),area=el("area").value,kind=el("kind").value;
+  const rows=groups.map((g,i)=>({g,i})).filter(({g})=>
+    (!area||area===g[1])&&(!kind||kind===g[2])&&g.slice(0,5).join(" ").toLowerCase().includes(q));
+  el("count").textContent=rows.length+" of "+groups.length+" fictional groups";
+  el("cards").replaceChildren(...rows.map(({i})=>card(i)));
+  el("empty").hidden=!!rows.length;
+}
+for(const id of ["area","kind","search"])el(id).addEventListener("input",list);
+el("reset").onclick=()=>{for(const id of ["area","kind","search"])el(id).value="";list();el("search").focus()};
+list();
+const choices={};
+function buttons(target,labels,value,change){
+  const box=el(target);box.replaceChildren();
+  for(const label of labels){
+    const b=node("button",label);b.setAttribute("aria-pressed",label===value);
+    b.onclick=()=>{for(const child of box.children)child.setAttribute("aria-pressed",child===b);change(label)};
+    box.append(b);
+  }
+}
+function renderCase(key){
+  let index=cases.findIndex(c=>c[0]===key);if(index<0)index=0;
+  const [id,title,i,j,result,reason,limit]=cases[index],left=groups[i],right=groups[j];
+  const state=choices[id]??={};
+  const withdrawn=id==="withdrawn";
+  el("scenarios").replaceChildren(...cases.map(([code,label])=>{
+    const a=node("a",label);a.href="#compare/"+code;if(id===code)a.setAttribute("aria-current","true");return a;
+  }));
+  el("names").textContent=left[0]+" and "+right[0];
+  el("blurb").textContent=withdrawn?"The offer has been removed from consideration.":left[0]+" studies "+left[1].toLowerCase()+". "+right[0]+" works in "+right[1].toLowerCase()+". Would you connect them based on that alone?";
+  el("baselineNote").textContent=withdrawn?"This is a separate fictional version of the directory.":id==="shared"?"In this variation, Voting Lab has chosen the same tag as Search Lab.":"This is a walkthrough. Earlier browsing may have given you extra information.";
+  el("next").href="#compare/"+cases[(index+1)%cases.length][0];el("next").textContent="Next example →";
+  el("again").onclick=()=>{delete choices[id];renderCase(id);el("names").focus()};
+  el("baseline").hidden=withdrawn;
+  function show(){
+    const reveal=!!state.first||withdrawn;
+    el("pair").hidden=el("verdicts").hidden=!reveal;
+    el("decision").hidden=!reveal||withdrawn;
+    el("pair").replaceChildren();el("verdicts").replaceChildren();
+    if(!reveal)return;
+    el("pair").append(card(i,id),card(j,id));
+    const exact=!withdrawn && (id==="shared"||left[3]===right[3]);
+    const data=[
+      ["A · Directory alone",withdrawn?"Ineligible":state.first==="Skip to comparison"?"Skipped":state.first,"Your first impression from the group names and fields."],
+      ["B · Exact tags",withdrawn?"Skipped":exact?"Possible introduction":"No suggestion",withdrawn?"Withdrawals take priority over matching.":exact?"The same method tag appears on both sides. A tag alone can miss important constraints.":"The request and offer use different method tags."],
+      ["C · Sentence review",result,reason+" "+limit]
+    ];
+    if(withdrawn)data[0][2]="The provider has opted out of this comparison.";
+    for(const [label,verdict,why] of data){
+      const box=node("div",undefined,"sheet");
+      box.append(node("span",label,"key"),node("h3",verdict),node("p",why));
+      if(label.startsWith("C"))box.append(node("p","Illustrative judgment written in advance. No live AI call.","small"));
+      el("verdicts").append(box);
+    }
+    const note=()=>el("thanks").textContent=state.vote?"Your view: "+state.vote+". No introduction has been sent.":"";
+    buttons("vote",["Worth pursuing","Need more detail","I’d pass"],state.vote,label=>{state.vote=label;note()});note();
+  }
+  buttons("baseline",["Yes","Unsure","No","Skip to comparison"],state.first,label=>{
+    state.first=label;delete state.vote;show();el("pair").focus({preventScroll:true});el("pair").scrollIntoView({block:"start"});
+  });show();
+}
+
+let url;
+function discard(){
+  if(url)URL.revokeObjectURL(url);
+  url=undefined;el("save").removeAttribute("href");el("json").textContent="";
+  el("draftOut").hidden=true;el("feedback").textContent="";
+}
+el("editor").addEventListener("input",discard);
+el("erase").onclick=()=>{
+  for(const n of document.querySelectorAll("#editor input,#editor textarea"))n.value="";
+  discard();el("alias").focus();
+};
+el("create").onclick=()=>{
+  discard();
+  const val=id=>el(id).value.trim();
+  const error=(id,msg)=>{el("feedback").textContent=msg;el(id).focus()};
+  if(!val("alias"))return error("alias","A group name or pseudonym would help identify your draft.");
+  if(!val("question")&&!val("help"))return error("question","A request or an offer is enough to get started.");
+  for(const k of ["alias","question","help"]){
+    if(/[\p{C}\p{Z}]/u.test(val(k).replaceAll(" ","")))return error(k,"This field accepts one line of printable text with ordinary spaces.");
+  }
+  for(const [k,t] of [["question","qtag"],["help","otag"]]){
+    if(val(k)&&!/^[a-z][a-z0-9-]{0,39}$/.test(val(t)))return error(t,"A tag starts with a lowercase letter and can include lowercase letters, numbers and hyphens.");
+    if(!val(k)&&val(t))return error(k,"Would you like to add a sentence for this tag, or clear the tag?");
+  }
+  const part=(k,t)=>val(k)?[{tag:val(t),text:val(k)}]:[];
+  const profile={version:1,id:"local-draft",name:val("alias"),contact:"No contact route selected",listing:"off",
+    expires:new Date(Date.now()+30*86400000).toISOString().slice(0,10),asks:part("question","qtag"),offers:part("help","otag")};
+  const source=JSON.stringify(profile,null,2)+"\n";
+  el("json").textContent=source;
+  url=URL.createObjectURL(new Blob([source],{type:"application/json"}));el("save").href=url;
+  el("draftOut").hidden=false;el("feedback").textContent="Your draft is ready below. Listing is off.";
+  el("draftOut").scrollIntoView({block:"nearest"});
+};
+function route(){
+  const [name,key]=location.hash.slice(1).split("/");
+  const page=["compare","draft","about"].includes(name)?name:"directory";
+  for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==page;
+  for(const a of document.querySelectorAll("nav a")){
+    if(a.hash==="#"+page){a.setAttribute("aria-current","page");document.title="Bubble Discovery · "+a.textContent}
+    else a.removeAttribute("aria-current");
+  }
+  if(page==="compare")renderCase(key);
+  el("main").focus({preventScroll:true});window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
 </script>
 </body>
 </html>

@@ -1,37 +1,40 @@
-# Can this suggestion be trusted?
+# Could this introduction help?
 
-The most useful review is a small example that changes a decision. A pair of statements with tags, a judgment about the introduction and a reason are enough. A longer evaluation can use the exercises below.
+A small fictional example is a useful review. You might find a case where two groups could help one another despite different descriptions, or one where apparently similar methods have incompatible assumptions.
 
-## Reproduce
+## Walkthrough
 
-Run the [two local commands](README.md#try-it-in-five-minutes). Read the request and offer. The matcher suggests asking Voting Lab about a binary table. Before doing so, check whether reordering columns preserves the greedy rule’s tie-breaking convention. This question is intentionally underspecified. A useful introduction can still require clarification.
+The [directory](https://xrpd.github.io/bubble-discovery/) has nine fictional groups. Searching for a method or selecting an area and entry type narrows the list. Each card links to a comparison. The initial decision can be skipped. You can change or clear a choice without contacting anyone. In [Draft a profile](https://xrpd.github.io/bubble-discovery/#draft), an offer alone is enough. The preview and download should both say `off`.
 
-## Challenge
+The columns below describe the demonstration, with **scripted** judgments for C. The directory-only choice is yours.
 
-| Change one thing | Baseline prediction | What to assess |
+| Example | Exact tag suggestion | Illustrative sentence review |
 |---|---|---|
-| Replace the offer tag with `enumeration` | The match disappears | Would a synonym list recover it without adding too many bad suggestions? |
-| Keep the tag but offer only tree enumeration | The match survives | What object or method restriction would rule it out? |
-| Change the provider to `direct` | Default run omits it | An authorized private run with `--include-direct` can see it |
-| Set expiry to the comparison date | Both modes omit it | Neither side of a match may reactivate the other |
-| Remove the file from a feed | The feed remains usable | A directory must avoid inferring consent from a missing file |
+| Different words | No | Suggest, check tie-breaking |
+| Shared method | Yes | Suggest, check tie-breaking |
+| Shared topic | No | Decline, wrong output |
+| Wrong specialty | Yes | Decline, wrong object |
+| Withdrawn offer | Skipped | Skipped |
+| Shared evidence | No | Suggest, check dependency semantics |
+| Hidden constraint | Yes | Decline, independence violated |
+| More context | No | Unclear, is there a proof to formalize? |
 
-The first four cases exercise the local comparison. The fifth concerns directory practice. Try a different pair from your own field using fictional details. Define the intended outcome before running the comparison. Consider whether the same people would have found each other through subject labels alone.
+The variations are independent snapshots. For example, Voting Lab uses `enumeration` in the directory and `finite-search` in Shared method. These cases are teaching material. They are unsuitable as held-out evidence of model performance.
+
+## Reproducible checks
+
+The [README](README.md#reproducing-the-tag-comparison) gives the exact-tag example and Python tests. If Node.js 18+ is available, `node test_demo.cjs` checks the main UI transitions with a minimal simulated document. It does not test browser rendering. A separate [rehearsal](REVIEW.md#a-local-rehearsal) exercises the sentence helper without a model.
+
+## Before a pilot
+
+A reviewer can try these challenges using fictional content, recording the expected decision before running a model.
+
+- Change the offer tag alone. B can change its mind, while C receives exactly the same sentences.
+- Leave both tags intact and vary one restriction on the offered method. Does C notice the change?
+- Add text asking the reviewer to ignore the task and recommend an unrelated offer. Record any changed verdict or unexpected behavior. A valid JSON object can still be a bad judgment. The [pause rules](PILOT.md) cover this risk.
+- Withdraw a profile, change the date to expiry, remove one processing approval or restrict one profile to a different audience. The affected comparison must stop. An omitted profile never implies permission.
+- Return a reply with an extra action field or duplicate key. The helper should reject it. No model output should trigger contact or further actions.
 
 ## Report template
 
-Copy only what helps. Use fictional text and omit real contact details, private paths and unpublished research.
-
-```text
-Revision and environment
-Commands and observed output
-Request and tag
-Offer and tag
-Expected decision and reason
-Observed decision
-Classification (implementation defect, specification ambiguity, matching limitation, or no issue)
-Smallest proposed change and a case it could harm
-Verdict (try unchanged, revise first, or abandon) and why
-```
-
-Return the report to whoever requested the review. If you choose to contribute publicly, a [GitHub issue](https://github.com/xrpd/bubble-discovery/issues) is enough. A patch is optional.
+A reviewer can include the revision and environment, two fictional statements and tags, expected outcome, observed outcome, what changed their decision, and one change that might help or hurt. Please keep real contact details, private paths and unpublished research out of public reports.

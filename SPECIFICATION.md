@@ -1,6 +1,6 @@
 # Research profile, version 1
 
-**Draft 0.1** · [Example](examples/search.json) · [Schema](research.schema.json) · [Reference reader](match.py)
+**Draft 0.2** · [Example](examples/search.json) · [Schema](research.schema.json) · [Reference reader](match.py)
 
 ## Transport
 
@@ -37,7 +37,7 @@ The mode is a declaration, not an access control. Keep direct profiles off publi
 
 Use today’s UTC date for a live run. At or after the expiry date the profile is inactive. For example, an expiry of 2027-01-19 includes January 18 and excludes January 19. Renew by affirmative publisher action. The demonstration uses a fixed date and fictional data. Never use a historical date to reinstate actual expired listings.
 
-## Reference rule
+## Reference rule for exact tags (B)
 
 1. Read and validate all explicitly supplied files. A malformed file stops the run before any suggestions. The command exits with status 2 on input errors. Do not fall back to an earlier copy.
 2. Apply visibility and expiry to both sides. Reject duplicate active IDs. IDs are local labels, not authenticated identities. Resolve collisions with publishers before combining lists.
@@ -45,6 +45,12 @@ Use today’s UTC date for a live run. At or after the expiry date the profile i
 4. Emit each distinct tuple of requester ID, provider ID, tag, request text and offer text once, in lexicographic Unicode code point order. A pair can match in both directions. Report no suggestions if the result is empty. Contact details are omitted.
 
 The simple rule costs at most nine tag comparisons per ordered pair plus result sorting. It is intended for small, selected groups. It can miss synonyms, accept unsuitable methods or propose introductions between aliases of one person. No score is a claim about quality. Compare the actual sentences before acting.
+
+## Optional sentence comparison (C)
+
+The [pilot](PILOT.md) also allows a separate, human-supervised [review of the two sentences](REVIEW.md). Version 1 listing modes carry no permission for this processing. Both publishers must approve the audience and processing independently. All ordinary eligibility checks still apply. C considers an approved pair even when tags differ. The model receives only the two approved text values and fixed task instructions. No profile text or model output has authority to trigger an action. There is no automatic fallback between methods.
+
+The [browser demo](demo.html) is an offline illustration. The editor exports version 1 drafts with listing off and a placeholder ID and contact route. The reference reader remains the conformance check before use.
 
 ## Optional directories
 
