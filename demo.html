@@ -356,7 +356,7 @@ el("create").onclick=()=>{
   el("draftOut").hidden=false;el("feedback").textContent="Your draft is ready below. Listing is off.";
   el("draftOut").scrollIntoView({block:"nearest"});
 };
-function route(){
+function route(event){
   const [name,key]=location.hash.slice(1).split("/");
   const page=["compare","draft","about"].includes(name)?name:"directory";
   for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==page;
@@ -365,7 +365,8 @@ function route(){
     else a.removeAttribute("aria-current");
   }
   if(page==="compare")renderCase(key);
-  el("main").focus({preventScroll:true});window.scrollTo(0,0);
+  if(event)el("main").focus({preventScroll:true});
+  window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);route();
 </script>
