@@ -1,56 +1,47 @@
 # Bubble Discovery
 
-An experimental discovery layer for Bubble Connector. Find researchers who can help with your current problems, and researchers whose problems you can help solve.
+A researcher needs a counterexample on a small binary table. A voting theorist knows how to enumerate tables like these. How would they find each other if one calls the method finite search and the other calls it enumeration?
 
-**[Try five examples in your browser](https://xrpd.github.io/bubble-discovery/)** · [Review the proposal](EVALUATION.md) · [Run a two-week pilot](PILOT.md)
+**[Explore the fictional directory](https://xrpd.github.io/bubble-discovery/)** · [How it works](https://xrpd.github.io/bubble-discovery/#about) · [Try a match](https://xrpd.github.io/bubble-discovery/#compare/words) · [Draft a profile](https://xrpd.github.io/bubble-discovery/#draft)
 
-A researcher studying search algorithms needs a counterexample on a small binary table. A voting theorist routinely enumerates binary tables. A directory organized by field might never introduce them.
+Bubble Discovery is an independent experiment for [Bubble Connector](https://github.com/GunnarZarncke/bubble-connector-template). A short, optional profile lets a group share a question, an offer of help, or both. A reader can explore a possible collaboration before subscribing to a feed. People decide whether to make contact.
 
-What if a researcher could share **one request and one offer** before anyone subscribes to a feed? A reader could compare them locally and see why an introduction might help. People decide whether to make contact.
+## What’s new in 0.2
 
-## Try it in five minutes
+- A searchable directory of nine fictional groups, eight interactive comparisons and a short [introduction](https://xrpd.github.io/bubble-discovery/#about). The [single HTML file](demo.html) also works offline.
+- A local editor can create a downloadable version 1 profile with listing turned off. No entries are submitted or stored by this site. The [profile format](SPECIFICATION.md) remains compatible with 0.1.
+- A [two-week pilot](PILOT.md) compares directory choices, exact method tags and optional [sentence review](REVIEW.md). The browser shows illustrative judgments written in advance. A separate local helper prepares approved pairs and validates advisory replies. There is no live model or automatic introduction on the site.
 
-The [browser demo](https://xrpd.github.io/bubble-discovery/) includes two deliberate failures. Try **Different words** and **Wrong specialty**. The [offline copy](demo.html) works when downloaded and opened locally.
+## An example to explore
 
-To reproduce the comparison, clone this repository and run the following commands from its root with Python 3.9+ and the standard library.
+In [Different words](https://xrpd.github.io/bubble-discovery/#compare/words), the groups might work together even though the tags differ. In [Wrong specialty](https://xrpd.github.io/bubble-discovery/#compare/specialty), the tags agree but the method only covers trees. You can compare your own view with each approach. A [withdrawn offer](https://xrpd.github.io/bubble-discovery/#compare/withdrawn) leaves both comparisons.
+
+Independent curators could maintain optional starter lists of links to consenting publishers. Readers could choose one list or several. There is no central registry, automatic subscription or collection of real profiles here.
+
+## Sharing a profile
+
+The [editor](https://xrpd.github.io/bubble-discovery/#draft) or [template](research.example.json) gives you a starting point. A useful statement often describes an object, a constraint and a result you could use. Before sharing, you can choose a distinct ID, a human contact route, an expiry date and an audience.
+
+- **Off** keeps the entry out of comparisons. A file on a public host can still be read.
+- **Direct** is for an agreed private audience. Two people can exchange files privately and compare them locally with `python3 -B match.py --include-direct YYYY-MM-DD first.json second.json`, using the current UTC date. Results stay within the approved audience.
+- **Public** is for material you are comfortable publishing. An approved profile can live beside `feed.yaml` or separately from the feed. Model processing in this pilot requires separate permission in every case.
+
+## Reproducing the tag comparison
+
+With Python 3.9+ and the standard library, you can run this fixed-date example from the repository root. The fixture represents the **Shared method** variation.
 
 ```sh
 python3 -B match.py 2026-12-20 examples/search.json examples/voting.json examples/theory.json
 python3 -B -m unittest -v
 ```
 
-Expect one suggestion.
+The one suggestion is `search could ask voting [finite-search]`. The other search researcher offers a bibliography. The date lets the fictional example work after the fixtures expire. Live comparisons use the current UTC date.
 
-```text
-search could ask voting [finite-search]
-  Request: Can a greedy choice of the next test fail on a binary table of four rows and three columns?
-  Offer:   We can enumerate small binary voter tables up to row and column permutations and return a witness.
-```
-
-The other search researcher offers a bibliography. Subject similarity alone does not trigger an introduction. The date is fixed to reproduce the experiment after the fictional profiles expire.
-
-## Try it with a colleague
-
-1. Copy [research.example.json](research.example.json) to a local file named `research.json`. Replace the fictional details, including the date. Leave listing off while drafting. An offer alone or a request alone is enough.
-2. Choose a method tag and a sentence that describes the object, constraints and useful output. Compare your wording with a colleague’s. A short shared vocabulary can start with just one tag.
-3. For a bilateral exchange, agree on the recipients, set listing to `direct` and send the file privately. Run `python3 -B match.py --include-direct YYYY-MM-DD first.json second.json` with the current UTC date and the two local paths. Keep the output within that audience.
-4. For public discovery, review the entire file and choose `public` explicitly. A public feed owner can place it beside `feed.yaml`. Alternatively host just the profile separately and keep the research feed private. Never put confidential text in a public file.
-
-Anyone can curate a starter list of links to consenting publishers. A reader can choose one or several lists. The suggested default bubble is a small optional starting list. There is no central registry to join, no automatic subscription and no collection of real profiles here.
-
-## Review invitation
-
-**Can you find a useful introduction we miss, or one we would regret making?** A pair of synthetic statements and an explanation are enough. [Reviewers](EVALUATION.md) can report privately to the person who asked or open a [public issue](https://github.com/xrpd/bubble-discovery/issues) using only fictional data. Agents should start with [AGENTS.md](AGENTS.md).
-
-| Resource | Purpose |
-|---|---|
-| [Specification](SPECIFICATION.md) and [JSON Schema](research.schema.json) | Implement the optional profile independently |
-| [Matcher](match.py) and [tests](test_match.py) | Reproduce the baseline and its limitations |
-| [Pilot protocol](PILOT.md) | Test for useful introductions and measure the administration required |
+[Review exercises](EVALUATION.md) include suggested checks for the directory, model boundary and examples. A short description of a missed introduction or a doubtful suggestion is welcome via a [public issue](https://github.com/xrpd/bubble-discovery/issues) with fictional data only. Agent reviewers can start with [AGENTS.md](AGENTS.md).
 
 ## Origin and status
 
-Draft 0.1, profile version 1. This is an independent proposal for [Bubble Connector](https://github.com/GunnarZarncke/bubble-connector-template), inspired by [Antonia Fichtbauer and Gunnar Zarncke’s LessWrong post](https://www.lesswrong.com/posts/7QCxReTkKiZNRs4xr/collaboration-in-ai-safety-research-ought-to-be-a-solved). The existing [public connectors page](https://bubble-connector.com/connectors) lists feeds. This experiment asks what would help a reader choose one. No upstream adoption or endorsement is implied.
+Draft 0.2, profile version 1. This is an independent proposal for [Bubble Connector](https://github.com/GunnarZarncke/bubble-connector-template), inspired by [Antonia Fichtbauer and Gunnar Zarncke’s LessWrong post](https://www.lesswrong.com/posts/7QCxReTkKiZNRs4xr/collaboration-in-ai-safety-research-ought-to-be-a-solved). The existing [public connectors page](https://bubble-connector.com/connectors) lists feeds. This experiment asks what would help a reader choose one. No upstream adoption or endorsement is implied.
 
 ## License
 
